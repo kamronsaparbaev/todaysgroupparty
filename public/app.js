@@ -147,6 +147,8 @@ function showApp(member) {
   document.querySelector("#member-bar").hidden = false;
   loginView.hidden = true;
   appView.hidden = false;
+  switchTab("ideas", false);
+  window.scrollTo({ top: 0, behavior: "instant" });
   refreshData().catch((error) => showStatus(error.message, true));
 }
 
