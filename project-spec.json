@@ -1,0 +1,166 @@
+{
+  "project": "Happy New Year with Today's Group",
+  "type": "web app",
+  "audience": "Today's Group (university friend group)",
+  "deployment": {
+    "mode": "local network only",
+    "scope": "runs on the university LAN, opened from phones and laptops via the host's local IP",
+    "storage": "SQLite database stored on the host"
+  },
+  "goal": "One place where the group collects ideas, wishes and anonymous messages for the New Year celebration and decides together what to do.",
+  "ownership": {
+    "design": "Handled by the project owner (not part of the build task)",
+    "development": "In scope"
+  },
+  "identity": {
+    "login": "name and birthdate",
+    "fields": [
+      "name",
+      "birthdate"
+    ],
+    "notes": "No username and no password. Wishlist entries are shown under the member's name. Confessions are fully anonymous."
+  },
+  "sections": [
+    {
+      "id": "ideas",
+      "title": "Ideas",
+      "description": "Everyone can add ideas, grouped by category. Other members give their opinion on each idea.",
+      "categories": [
+        {
+          "id": "place",
+          "title": "Place",
+          "purpose": "Choosing where to go to celebrate"
+        },
+        {
+          "id": "trips",
+          "title": "Trips",
+          "purpose": "Trip ideas"
+        },
+        {
+          "id": "movies",
+          "title": "Movies",
+          "purpose": "Deciding which movie to watch"
+        },
+        {
+          "id": "karaoke",
+          "title": "Karaoke",
+          "purpose": "Karaoke section, kept simple (details to be decided)"
+        },
+        {
+          "id": "food",
+          "title": "Food",
+          "purpose": "Food ideas so people can give feedback"
+        }
+      ],
+      "features": [
+        "add idea",
+        "feedback from members (voting)",
+        "filter by category"
+      ]
+    },
+    {
+      "id": "wishlist",
+      "title": "Wishlist",
+      "description": "Members write whatever they would like. Not anonymous: every wish is shown under the member's name.",
+      "anonymous": false,
+      "categories": [
+        {
+          "id": "gifts",
+          "title": "Gifts"
+        },
+        {
+          "id": "experiences",
+          "title": "Experiences"
+        },
+        {
+          "id": "personal_wishes",
+          "title": "Personal wishes"
+        },
+        {
+          "id": "funny_wishes",
+          "title": "Funny wishes"
+        },
+        {
+          "id": "adult_19_plus",
+          "title": "19+ wishes",
+          "optional": true,
+          "note": "Only visible if the member chooses to show it"
+        }
+      ]
+    },
+    {
+      "id": "confessions",
+      "title": "New Year Confessions",
+      "description": "Members can submit private responses to prompts. Their identity is stored and visible to the admin; answers are hidden from the group until the admin shares them.",
+      "anonymous_to_group_by_default": true,
+      "admin_can_view_author": true,
+      "admin_controls": [
+        "show or hide answers from group members",
+        "show or hide authors' names when answers are shared"
+      ],
+      "prompts": [
+        "Someone I want to thank...",
+        "My funniest memory this year...",
+        "Something I never said...",
+        "My wish for our group..."
+      ]
+    },
+    {
+      "id": "kahoot_quiz",
+      "title": "Kahoot / Quizes",
+      "description": "Members who will build the Kahoot/quiz game for Today's Group take part here.",
+      "features": [
+        "participants opt in with a single 'I will participate' action",
+        "each participant is listed on the Kahoot page by their member name",
+        "no quiz topic or finished Kahoot link is required"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Set up LAN-accessible server and storage",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Member entry with name and birthdate (no username, no password)",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Ideas section: categories (place, trips, movies, karaoke, food), add idea, member feedback",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Wishlist section: Gifts, Experiences, Personal wishes, Funny wishes, shown under name",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Optional 19+ wishes category (hidden unless the member opts in)",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "New Year Confessions: 4 prompts, fully anonymous posting (author not stored)",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Frontend design and styling",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Test on the university LAN with several devices",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Kahoot / Quiz section: participants who will build the Kahoot game for Today's Group",
+      "status": "todo"
+    }
+  ]
+}

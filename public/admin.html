@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Администратор · Today's Group</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div><p class="eyebrow">ЛИЧНАЯ ОБЛАСТЬ АДМИНИСТРАТОРА</p><h1>Управление признаниями</h1></div>
+        <button id="admin-logout" class="quiet-button" type="button" hidden>Выйти</button>
+      </header>
+      <section id="admin-login" class="panel login-panel">
+        <h2>Вход администратора</h2>
+        <p class="muted">Эта личная страница предназначена для администратора группы.</p>
+        <form id="admin-login-form" class="stack">
+          <label>Пароль администратора<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary-button" type="submit">Войти</button>
+        </form>
+      </section>
+      <section id="admin-view" hidden>
+        <div class="panel stack">
+          <h2>Видимость для группы</h2>
+          <label class="consent-option"><input id="answers-visible" type="checkbox"> Показать ответы признаний участникам группы</label>
+          <label class="consent-option"><input id="authors-visible" type="checkbox"> Показать имена авторов вместе с ответами</label>
+          <label class="consent-option"><input id="wishes-visible" type="checkbox"> Показать желания участникам группы</label>
+          <label class="consent-option"><input id="wish-authors-visible" type="checkbox"> Показать имена авторов желаний</label>
+          <button id="save-settings" class="primary-button" type="button">Сохранить настройки видимости</button>
+        </div>
+        <div class="list-heading"><h2>Все ответы</h2><span id="submission-count" class="muted"></span></div>
+        <div id="admin-confessions" class="card-list"></div>
+        <div class="list-heading"><h2>Все желания</h2><span id="wish-count" class="muted"></span></div>
+        <div id="admin-wishes" class="card-list"></div>
+      </section>
+      <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+      <footer>Личная область администратора · Today's Group</footer>
+    </main>
+  </body>
+</html>

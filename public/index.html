@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173f35">
+    <title>Today's Group · Новый год</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="access-gate">
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Главная Today's Group">
+          <span class="brand-mark">TG</span>
+          <span><strong>Today's Group</strong><small>Новогоднее пространство</small></span>
+        </a>
+        <div id="member-bar" class="member-bar" hidden>
+          <span id="member-name"></span>
+          <button id="logout" class="quiet-button" type="button">Выйти</button>
+        </div>
+      </header>
+
+      <section id="access-view" class="login-panel access-panel">
+        <div class="login-copy">
+          <p class="eyebrow">ДОСТУП ДЛЯ УЧАСТНИКОВ</p>
+          <h1>Войдите<br><em>в группу.</em></h1>
+          <p class="intro">Введите пароль, который получил каждый участник Today's Group.</p>
+          <form id="access-form" class="stack">
+            <label>Пароль доступа<input name="password" type="password" autocomplete="current-password" required placeholder="Введите пароль"></label>
+            <button class="primary-button" type="submit">Открыть сайт <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section id="login-view" class="login-panel" hidden>
+        <div class="login-visual">
+          <img src="/assets/slide-01.webp" alt="Today's Group вместе празднует">
+          <div class="visual-shade"></div>
+          <div class="visual-copy">
+            <span class="season-tag">НОВЫЙ ГОД · 2027</span>
+            <p>Каждое воспоминание<br>начинается вместе.</p>
+          </div>
+          <div class="memory-reel" aria-hidden="true">
+            <div class="memory-track">
+              <img src="/assets/slide-02.webp?v=20261214" alt="">
+              <img src="/assets/slide-03.webp" alt="">
+              <img src="/assets/slide-04.webp" alt="">
+              <img src="/assets/slide-05.webp?v=20261214" alt="">
+              <img src="/assets/slide-06.webp" alt="">
+              <img src="/assets/slide-07.webp" alt="">
+              <img src="/assets/slide-08.webp" alt="">
+              <img src="/assets/slide-09.webp?v=20261214" alt="">
+              <img src="/assets/slide-10.webp" alt="">
+              <img src="/assets/slide-11.webp" alt="">
+              <img src="/assets/slide-12.webp" alt="">
+              <img src="/assets/slide-13.webp" alt="">
+              <img src="/assets/slide-14.webp" alt="">
+              <img src="/assets/slide-15.webp" alt="">
+              <img src="/assets/slide-16.webp" alt="">
+              <img src="/assets/slide-17.webp" alt="">
+            </div>
+          </div>
+        </div>
+
+        <div class="login-copy">
+          <p class="eyebrow">ГРУППА · ЛОКАЛЬНАЯ СЕТЬ</p>
+          <h1>Сделаем этот Новый год<br><em>нашим.</em></h1>
+          <p class="intro">Предлагайте идеи, делитесь желаниями, оставляйте признания и вступайте в команду викторины — всё в одном месте.</p>
+          <form id="login-form" class="stack">
+            <label>Ваше имя<input name="name" autocomplete="name" maxlength="60" required placeholder="Как вас зовут?"></label>
+            <label>Дата рождения<input name="birthdate" type="date" autocomplete="bday" required></label>
+            <button class="primary-button" type="submit">Войти в группу <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="login-note">Без логина и пароля. Только имя и дата рождения.</p>
+        </div>
+      </section>
+
+      <section id="app-view" hidden>
+        <div class="app-intro">
+          <div class="app-photo-reel" aria-hidden="true">
+            <div class="app-photo-track"></div>
+          </div>
+          <div>
+            <p class="eyebrow light">New Year with Today's Group</p>
+            <h2>Один праздник.<br><em>Четыре способа его создать</em></h2>
+          </div>
+          <div class="year-stamp"><span>2027</span><small>PARTY</small></div>
+        </div>
+
+        <nav class="tabs" aria-label="Разделы">
+          <button class="tab active" data-tab="ideas" type="button"><span>01</span> Идеи</button>
+          <button class="tab" data-tab="wishlist" type="button"><span>02</span> Желания</button>
+          <button class="tab" data-tab="confessions" type="button"><span>03</span> Признания</button>
+          <button class="tab" data-tab="kahoot" type="button"><span>04</span> Викторина</button>
+        </nav>
+
+        <section id="ideas-page" class="page">
+          <div class="section-hero ideas-hero">
+            <div class="hero-copy">
+              <span class="section-number">01 / СОСТАВИМ ПЛАН</span>
+              <h2>Идеи</h2>
+              <p>Предлагайте места, фильмы, блюда — и голосуйте вместе.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <form id="idea-form" class="panel form-grid">
+              <label class="wide">Ваша идея<textarea name="text" maxlength="500" rows="2" required placeholder="Что мы можем сделать?"></textarea></label>
+              <label>Категория<select name="category" required>
+                <option value="place">Место</option><option value="trips">Поездки</option><option value="movies">Фильмы</option><option value="karaoke">Караоке</option><option value="food">Еда</option>
+              </select></label>
+              <button class="primary-button align-end" type="submit">Добавить идею <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="list-heading"><h3>Идеи группы</h3><select id="idea-filter" aria-label="Фильтр идей">
+              <option value="all">Все категории</option><option value="place">Место</option><option value="trips">Поездки</option><option value="movies">Фильмы</option><option value="karaoke">Караоке</option><option value="food">Еда</option>
+            </select></div>
+            <div id="ideas-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="wishlist-page" class="page">
+          <div class="section-hero wishlist-hero">
+            <div class="hero-copy">
+              <span class="section-number">02 / МАЛЕНЬКИЕ И БОЛЬШИЕ ЖЕЛАНИЯ</span>
+              <h2>Желания</h2>
+              <p>Желания остаются личными, пока администратор не покажет их группе. Имя можно добавить необязательно.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <form id="wish-form" class="panel form-grid">
+              <label class="wide">Ваше желание<textarea name="text" maxlength="500" rows="2" required placeholder="Что сделает вас счастливым?"></textarea></label>
+              <label class="wide">Имя для публикации (необязательно)<input name="displayName" maxlength="60" placeholder="Оставьте пустым для анонимности"></label>
+              <label>Категория<select id="wish-category" name="category" required>
+                <option value="gifts">Подарки</option><option value="experiences">Впечатления</option><option value="personal_wishes">Личные желания</option><option value="funny_wishes">Смешные желания</option><option value="adult_19_plus">Желания 19+</option>
+              </select></label>
+              <button class="primary-button align-end" type="submit">Добавить желание <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="wishes-list" class="card-list content-list"></div>
+          </div>
+        </section>
+
+        <section id="confessions-page" class="page">
+          <div class="section-hero confessions-hero">
+            <div class="hero-copy">
+              <span class="section-number">03 / ЛИЧНЫЕ СООБЩЕНИЯ</span>
+              <h2>Признания</h2>
+              <p>Скажите то, что осталось не сказано. Администратор решает, что показать группе.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <form id="confession-form" class="panel form-grid">
+              <label class="wide">Выберите вопрос<select name="prompt" required>
+                <option>Кому я хочу сказать спасибо...</option><option>Самый смешной момент этого года...</option><option>То, что я никогда не говорил...</option><option>Моё желание для нашей группы...</option>
+              </select></label>
+              <label class="wide">Ваше признание<textarea name="text" maxlength="500" rows="3" required placeholder="Напишите сообщение для группы..."></textarea></label>
+              <label class="wide consent-option"><input name="acknowledged" type="checkbox" required> Я понимаю, что мое имя сохраняется вместе с ответом и доступно администратору. Администратор может показать ответ и раскрыть мое имя группе.</label>
+              <button class="primary-button align-end" type="submit">Отправить лично <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="confessions-list" class="card-list content-list"></div>
+          </div>
+        </section>
+
+        <section id="kahoot-page" class="page">
+          <div class="section-hero kahoot-hero">
+            <div class="hero-copy">
+              <span class="section-number">04 / КТО С НАМИ?</span>
+              <h2 id="kahoot-title">Kahoot / Quizes</h2>
+              <p>Вступайте в команду, которая создаёт викторину для Today's Group.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <div class="panel kahoot-panel">
+              <div><h3>Хотите участвовать?</h3><p class="muted">Добавьте себя одним нажатием. Ваше имя появится в списке.</p></div>
+              <button id="kahoot-toggle" class="primary-button" type="button">Я участвую</button>
+            </div>
+            <h3 class="list-title">Участники</h3>
+            <div id="kahoot-list" class="card-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <footer><span class="footer-spark">✳</span> Создано для Today's Group · 2027</footer>
+    </main>
+  </body>
+</html>
