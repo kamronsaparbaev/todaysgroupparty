@@ -13,7 +13,7 @@ const defaultAdminPassword = "safarchik200safar";
 const uploadsDir = path.join(publicDir, "uploads");
 const bunkerCardsFile = path.join(publicDir, "Bunker", "cards.json");
 const categories = {
-  ideas: ["place", "trips", "movies", "karaoke", "food"],
+  ideas: ["place", "trips", "movies", "karaoke", "food", "other"],
   wishes: ["gifts", "experiences", "personal_wishes", "funny_wishes", "adult_19_plus"],
 };
 const prompts = [

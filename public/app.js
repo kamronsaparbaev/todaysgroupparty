@@ -4,6 +4,7 @@ const categoryNames = {
   movies: "Фильмы",
   karaoke: "Караоке",
   food: "Еда",
+  other: "Другое",
   gifts: "Подарки",
   experiences: "Впечатления",
   personal_wishes: "Личные желания",
