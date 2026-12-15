@@ -1,0 +1,28 @@
+bunker cards creation members can create cards and send them to me 
+they can create everything in their mind
+its gonna be save to json file 
+
+type of cards:
+
+
+| type | UI label (RU) | text |
+|---|---|---|
+| baggage | Багаж | title only |
+| biology | Биология | title only |
+| bunker | Бункер | title + text |
+| health | Здоровье | title only |
+| catastrophe | Катастрофа | title + long text |
+| profession | Профессия | title only |
+| fact | Факт | title only |
+| phobia | Фобия | title only |
+| personality | Характер | title only |
+| hobby | Хобби | title only |
+
+
+and rating system who added cards more  they gonne be seen for everyone 
+i also added  public/Bunker/ForBunkerGame.jpeg
+its for category image 
+something like this colors they gonna add cards only bunker section
+than rating system with name who created how much cards
+cards are invisible to members only from admin panel admin can see and export them 
+they are gonna save to json file but with autority i mean who create cards gonna be saved with member name to json file 

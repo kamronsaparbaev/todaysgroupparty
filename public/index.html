@@ -9,6 +9,9 @@
     <script src="/app.js" defer></script>
   </head>
   <body class="access-gate">
+    <audio id="background-music" src="/BACKGROUN-music/Wham!%20-%20Last%20Christmas%20(Lyrics).mp3" preload="auto" loop></audio>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true">Музыка: вкл</button>
+    <div id="ambient-effects" class="ambient-effects" aria-hidden="true"></div>
     <main class="shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="Главная Today's Group">
@@ -83,7 +86,7 @@
           </div>
           <div>
             <p class="eyebrow light">New Year with Today's Group</p>
-            <h2>Один праздник.<br><em>Четыре способа его создать</em></h2>
+            <h2>Один праздник.<br><em>Шесть способов его создать</em></h2>
           </div>
           <div class="year-stamp"><span>2027</span><small>PARTY</small></div>
         </div>
@@ -93,6 +96,8 @@
           <button class="tab" data-tab="wishlist" type="button"><span>02</span> Желания</button>
           <button class="tab" data-tab="confessions" type="button"><span>03</span> Признания</button>
           <button class="tab" data-tab="kahoot" type="button"><span>04</span> Викторина</button>
+          <button class="tab" data-tab="gallery" type="button"><span>05</span> Галерея</button>
+          <button class="tab" data-tab="bunker" type="button"><span>06</span> Бункер</button>
         </nav>
 
         <section id="ideas-page" class="page">
@@ -109,6 +114,7 @@
               <label>Категория<select name="category" required>
                 <option value="place">Место</option><option value="trips">Поездки</option><option value="movies">Фильмы</option><option value="karaoke">Караоке</option><option value="food">Еда</option>
               </select></label>
+              <label class="share-option"><input name="anonymous" type="checkbox"> Отправить анонимно — имя будет видно только администратору</label>
               <button class="primary-button align-end" type="submit">Добавить идею <span aria-hidden="true">→</span></button>
             </form>
             <div class="list-heading"><h3>Идеи группы</h3><select id="idea-filter" aria-label="Фильтр идей">
@@ -175,6 +181,50 @@
             </div>
             <h3 class="list-title">Участники</h3>
             <div id="kahoot-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="gallery-page" class="page">
+          <div class="section-hero gallery-hero">
+            <div class="hero-copy">
+              <span class="section-number">05 / НАШИ ФОТОГРАФИИ</span>
+              <h2>Галерея</h2>
+              <p>Смотрите все фотографии группы, скачивайте их и отправляйте свои на одобрение администратору.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <form id="image-form" class="panel form-grid">
+              <label class="wide">Ваше изображение<input name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required></label>
+              <p class="upload-note wide">JPG, PNG, GIF или WEBP. После проверки администратором изображение появится здесь с вашим именем.</p>
+              <button class="primary-button align-end" type="submit">Отправить на проверку <span aria-hidden="true">→</span></button>
+              <p id="image-status" class="upload-status wide" role="status" aria-live="polite"></p>
+            </form>
+            <div class="list-heading"><h3>Все изображения</h3><span id="gallery-count" class="muted"></span></div>
+            <div id="gallery-list" class="gallery-grid"></div>
+          </div>
+        </section>
+
+        <section id="bunker-page" class="page">
+          <div class="section-hero bunker-hero">
+            <div class="hero-copy">
+              <span class="section-number">06 / ИГРА БУНКЕР</span>
+              <h2>Карточки</h2>
+              <p>Создавайте карточки для игры. Карточки видит только администратор; рейтинг авторов отображается для всех.</p>
+            </div>
+          </div>
+          <div class="page-content">
+            <form id="bunker-form" class="panel form-grid">
+              <label>Тип карточки<select name="type" required>
+                <option value="baggage">Багаж</option><option value="biology">Биология</option><option value="bunker">Бункер</option>
+                <option value="health">Здоровье</option><option value="catastrophe">Катастрофа</option><option value="profession">Профессия</option>
+                <option value="fact">Факт</option><option value="phobia">Фобия</option><option value="personality">Характер</option><option value="hobby">Хобби</option>
+              </select></label>
+              <label>Название<input name="title" maxlength="120" required placeholder="Название карточки"></label>
+              <label id="bunker-text-label" class="wide" hidden>Текст<textarea name="text" maxlength="500" rows="3" placeholder="Текст карточки"></textarea></label>
+              <button class="primary-button align-end" type="submit">Добавить карточку <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="list-heading"><h3>Рейтинг авторов</h3><span class="muted">Количество добавленных карточек</span></div>
+            <div id="bunker-leaderboard" class="leaderboard"></div>
           </div>
         </section>
       </section>

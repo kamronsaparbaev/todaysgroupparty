@@ -16,6 +16,14 @@ function status(message, error = false) {
   statusMessage.classList.toggle("error", error);
 }
 
+function addText(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
 async function api(path, options = {}) {
   const response = await fetch(`${prefix}${path}`, {
     ...options,
@@ -68,9 +76,7 @@ function render(data) {
     empty.className = "empty-state";
     empty.textContent = "Желаний пока нет.";
     wishList.append(empty);
-    return;
-  }
-  for (const wish of data.wishes) {
+  } else for (const wish of data.wishes) {
     const card = document.createElement("article");
     card.className = "item-card";
     const category = document.createElement("span");
@@ -85,6 +91,64 @@ function render(data) {
     author.textContent = `Автор: ${wish.authorName}${publishedName}`;
     card.append(category, text, author);
     wishList.append(card);
+  }
+
+  const ideaList = document.querySelector("#admin-ideas");
+  ideaList.replaceChildren();
+  document.querySelector("#idea-count").textContent = `${data.ideas.length} сохранено`;
+  for (const idea of data.ideas) {
+    const card = document.createElement("article");
+    card.className = "item-card";
+    addText(card, "span", idea.anonymous ? "Анонимная идея" : "Идея", "tag");
+    addText(card, "p", idea.text, "item-text");
+    addText(card, "p", `Автор: ${idea.authorName}`, "byline");
+    ideaList.append(card);
+  }
+
+  const imageList = document.querySelector("#admin-images");
+  imageList.replaceChildren();
+  document.querySelector("#image-count").textContent = `${data.imageSubmissions.length} загрузок`;
+  for (const image of data.imageSubmissions) {
+    const card = document.createElement("article");
+    card.className = "item-card";
+    const preview = document.createElement("img");
+    preview.className = "admin-image";
+    preview.src = `/uploads/${image.fileName}`;
+    preview.alt = image.originalName;
+    addText(card, "p", image.originalName, "item-text");
+    addText(card, "p", `Отправил(а): ${image.authorName} · ${image.status}`, "byline");
+    const actions = document.createElement("div");
+    actions.className = "admin-actions";
+    if (image.status === "pending") {
+      for (const [action, label, reject] of [["approve", "Одобрить", false], ["reject", "Отклонить", true]]) {
+        const button = addText(actions, "button", label, reject ? "reject-button" : "");
+        button.type = "button";
+        button.addEventListener("click", async () => {
+          try {
+            await api(`/api/images/${image.id}/${action}`, { method: "POST", body: "{}" });
+            status(reject ? "Изображение отклонено." : "Изображение опубликовано.");
+            await loadAdminData();
+          } catch (error) {
+            status(error.message, true);
+          }
+        });
+      }
+    }
+    card.append(preview, actions);
+    imageList.append(card);
+  }
+
+  const bunkerList = document.querySelector("#admin-bunker");
+  bunkerList.replaceChildren();
+  document.querySelector("#bunker-count").textContent = `${data.bunkerCards.length} сохранено`;
+  for (const cardData of data.bunkerCards) {
+    const card = document.createElement("article");
+    card.className = "item-card";
+    addText(card, "span", cardData.type, "tag");
+    addText(card, "h3", cardData.title, "item-text");
+    if (cardData.text) addText(card, "p", cardData.text, "admin-card-text");
+    addText(card, "p", `Автор: ${cardData.authorName}`, "byline");
+    bunkerList.append(card);
   }
 }
 
@@ -116,6 +180,22 @@ document.querySelector("#save-settings").addEventListener("click", async () => {
         wishesVisible: document.querySelector("#wishes-visible").checked,
         wishAuthorsVisible: document.querySelector("#wish-authors-visible").checked,
       }),
+    });
+
+    document.querySelector("#export-bunker").addEventListener("click", async () => {
+      try {
+        const response = await fetch(`${prefix}/api/bunker/cards/export`);
+        if (!response.ok) throw new Error("Не удалось экспортировать карточки.");
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "bunker-cards.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        status(error.message, true);
+      }
     });
     status("Настройки видимости сохранены.");
   } catch (error) {

@@ -34,6 +34,13 @@ async function api(url, options = {}) {
   return result;
 }
 
+async function apiForm(url, form) {
+  const response = await fetch(url, { method: "POST", body: new FormData(form) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Что-то пошло не так.");
+  return result;
+}
+
 function formValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
@@ -49,6 +56,8 @@ function addText(parent, tag, text, className) {
 async function refreshData() {
   currentData = await api("/api/data");
   renderIdeas();
+  renderGallery();
+  renderBunkerLeaderboard();
   renderWishes();
   renderConfessions();
   renderKahoot();
@@ -65,7 +74,7 @@ function renderIdeas() {
     card.className = "item-card";
     addText(card, "span", categoryNames[idea.category], "tag");
     addText(card, "p", idea.text, "item-text");
-    addText(card, "p", `Добавил(а) ${idea.authorName}`, "byline");
+    addText(card, "p", idea.authorName ? `Добавил(а) ${idea.authorName}` : "Анонимная идея", "byline");
     const voteRow = document.createElement("div");
     voteRow.className = "vote-row";
     for (const [vote, label] of [["yes", `Я за · ${idea.yes}`], ["no", `Не для меня · ${idea.no}`]]) {
@@ -82,11 +91,50 @@ function renderIdeas() {
         } catch (error) {
           showStatus(error.message, true);
         }
+
       });
     }
     card.append(voteRow);
     list.append(card);
   }
+}
+
+function renderGallery() {
+  const list = document.querySelector("#gallery-list");
+  list.replaceChildren();
+  const images = currentData.galleryImages || [];
+  document.querySelector("#gallery-count").textContent = `${images.length} изображений`;
+  for (const image of images) {
+    const card = document.createElement("article");
+    card.className = "gallery-card";
+    const imageElement = document.createElement("img");
+    imageElement.src = image.src;
+    imageElement.alt = image.name;
+    imageElement.loading = "lazy";
+    const footer = document.createElement("div");
+    footer.className = "gallery-card-footer";
+    addText(footer, "span", image.credit ? `${image.name} · ${image.credit}` : image.name, "gallery-name");
+    const download = addText(footer, "a", "Скачать", "download-button");
+    download.href = image.src;
+    download.download = image.name;
+    card.append(imageElement, footer);
+    list.append(card);
+  }
+}
+
+function renderBunkerLeaderboard() {
+  const list = document.querySelector("#bunker-leaderboard");
+  list.replaceChildren();
+  const entries = currentData.bunkerLeaderboard || [];
+  if (!entries.length) return addText(list, "p", "Пока нет добавленных карточек.", "empty-state");
+  entries.forEach((entry, index) => {
+    const row = document.createElement("div");
+    row.className = "leaderboard-row";
+    addText(row, "span", `#${index + 1}`, "leaderboard-rank");
+    addText(row, "strong", entry.name, "leaderboard-name");
+    addText(row, "span", `${entry.count} ${entry.count === 1 ? "карточка" : "карточек"}`, "leaderboard-count");
+    list.append(row);
+  });
 }
 
 function renderWishes() {
@@ -226,7 +274,10 @@ document.querySelectorAll(".tab").forEach((button) => {
 document.querySelector("#idea-filter").addEventListener("change", renderIdeas);
 document.querySelector("#idea-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  submitForm(event.currentTarget, "/api/ideas");
+  submitForm(event.currentTarget, "/api/ideas", (form) => ({
+    ...formValues(form),
+    anonymous: form.elements.anonymous.checked,
+  }));
 });
 document.querySelector("#wish-form").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -247,6 +298,41 @@ document.querySelector("#kahoot-toggle").addEventListener("click", async () => {
   } catch (error) {
     showStatus(error.message, true);
   }
+});
+
+document.querySelector("#image-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const statusElement = document.querySelector("#image-status");
+  const submitButton = form.querySelector('button[type="submit"]');
+  statusElement.textContent = "Отправляем изображение...";
+  statusElement.classList.remove("error", "success");
+  submitButton.disabled = true;
+  try {
+    await apiForm("/api/images", form);
+    form.reset();
+    statusElement.textContent = "Изображение успешно отправлено администратору.";
+    statusElement.classList.add("success");
+  } catch (error) {
+    statusElement.textContent = error.message;
+    statusElement.classList.add("error");
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+document.querySelector("#bunker-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitForm(event.currentTarget, "/api/bunker/cards");
+});
+
+document.querySelector("#bunker-form").elements.type.addEventListener("change", (event) => {
+  const textLabel = document.querySelector("#bunker-text-label");
+  const textInput = textLabel.querySelector("textarea");
+  const needsText = event.target.value === "bunker" || event.target.value === "catastrophe";
+  textLabel.hidden = !needsText;
+  textInput.required = needsText;
+  textInput.maxLength = event.target.value === "catastrophe" ? 2000 : 500;
 });
 
 api("/api/access/me")
@@ -330,7 +416,7 @@ function initAppPhotoReel() {
   if (!track) return;
   const appIntro = reel.closest(".app-intro");
 
-  for (let number = 1; number <= 17; number += 1) {
+  for (let number = 1; number <= 20; number += 1) {
     const image = document.createElement("img");
     image.src = `/assets/slide-${String(number).padStart(2, "0")}.webp?v=20261214`;
     image.alt = "";
@@ -406,6 +492,55 @@ function initAppPhotoReel() {
 }
 
 initAppPhotoReel();
+
+function initMusic() {
+  const audio = document.querySelector("#background-music");
+  const button = document.querySelector("#music-toggle");
+  let enabled = localStorage.getItem("music-enabled") !== "false";
+  const update = () => {
+    button.textContent = enabled ? "Музыка: вкл" : "Музыка: выкл";
+    button.setAttribute("aria-pressed", String(enabled));
+  };
+  const play = async () => {
+    if (!enabled) return;
+    try {
+      await audio.play();
+    } catch {
+      // Browsers may require the first user gesture before autoplay.
+    }
+  };
+  button.addEventListener("click", async () => {
+    enabled = !enabled;
+    localStorage.setItem("music-enabled", String(enabled));
+    if (enabled) await play();
+    else audio.pause();
+    update();
+  });
+  const unlock = () => {
+    play();
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("keydown", unlock);
+  };
+  window.addEventListener("pointerdown", unlock, { once: true });
+  window.addEventListener("keydown", unlock, { once: true });
+  update();
+  play();
+}
+
+function initAmbientEffects() {
+  const container = document.querySelector("#ambient-effects");
+  for (let index = 0; index < 22; index += 1) {
+    const sparkle = document.createElement("span");
+    sparkle.style.setProperty("--x", `${Math.random() * 100}%`);
+    sparkle.style.setProperty("--delay", `${Math.random() * 12}s`);
+    sparkle.style.setProperty("--duration", `${8 + Math.random() * 10}s`);
+    sparkle.style.setProperty("--size", `${3 + Math.random() * 7}px`);
+    container.append(sparkle);
+  }
+}
+
+initMusic();
+initAmbientEffects();
 
 const sectionObserver = new IntersectionObserver((entries) => {
   const visible = entries
