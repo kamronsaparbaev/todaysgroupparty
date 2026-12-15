@@ -343,8 +343,8 @@ button:focus-visible {
   justify-content: space-between;
   align-items: end;
   gap: 30px;
-  aspect-ratio: 16 / 9;
-  min-height: 0;
+  height: clamp(500px, 56vw, 670px);
+  min-height: 500px;
   margin-top: 24px;
   padding: clamp(36px, 7vw, 82px);
   overflow: hidden;
@@ -439,7 +439,7 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 6px;
-  margin: 18px 0 28px;
+  margin: 34px 0 28px;
   padding: 7px;
   border: 1px solid rgba(23, 49, 43, .12);
   border-radius: 16px;
@@ -911,7 +911,7 @@ footer {
   .access-panel { margin-top: 50px; }
   .login-visual { min-height: 430px; }
   .login-copy { padding: 42px 28px 48px; }
-  .app-intro { aspect-ratio: 16 / 9; min-height: 0; }
+  .app-intro { height: 470px; min-height: 470px; }
   .year-stamp { width: 124px; height: 124px; }
   .year-stamp span { font-size: 34px; }
 }
@@ -931,8 +931,8 @@ footer {
   .app-intro {
     align-items: start;
     flex-direction: column;
-    aspect-ratio: 16 / 9;
-    min-height: 0;
+    height: 420px;
+    min-height: 420px;
     margin-top: 12px;
     padding: 20px 24px;
     border-radius: 20px;
@@ -946,7 +946,7 @@ footer {
     top: 7px;
     grid-template-columns: repeat(6, minmax(82px, 1fr));
     overflow-x: auto;
-    margin: 12px 0 20px;
+    margin: 26px 0 20px;
   }
   .tab { padding: 9px 7px; }
   .tab span { display: none; }

@@ -415,7 +415,6 @@ function initAppPhotoReel() {
   const reel = document.querySelector(".app-photo-reel");
   const track = reel?.querySelector(".app-photo-track");
   if (!track) return;
-  const appIntro = reel.closest(".app-intro");
 
   for (let number = 1; number <= 20; number += 1) {
     const image = document.createElement("img");
@@ -424,12 +423,6 @@ function initAppPhotoReel() {
     image.draggable = false;
     track.append(image);
   }
-
-  const setFrameRatio = (image) => {
-    if (!image.naturalWidth || !image.naturalHeight) return;
-    appIntro.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
-  };
-  const setCurrentRatio = () => setFrameRatio(track.children[index]);
 
   let index = 0;
   let dragStart = null;
@@ -442,7 +435,6 @@ function initAppPhotoReel() {
   };
   const next = () => {
     index = (index + 1) % track.children.length;
-    setCurrentRatio();
     move();
   };
   const restart = () => {
@@ -451,12 +443,6 @@ function initAppPhotoReel() {
   };
 
   track.style.transition = "transform .65s cubic-bezier(.22,.61,.36,1)";
-  for (const image of track.children) {
-    image.addEventListener("load", () => {
-      if (image === track.children[index]) setFrameRatio(image);
-    }, { once: true });
-    if (image.complete && image === track.children[index]) setFrameRatio(image);
-  }
   timer = setInterval(next, 2000);
 
   reel.addEventListener("pointerdown", (event) => {
@@ -480,7 +466,6 @@ function initAppPhotoReel() {
         : (index - 1 + track.children.length) % track.children.length;
     }
     dragStart = null;
-    setCurrentRatio();
     move();
     restart();
   });
