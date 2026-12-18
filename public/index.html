@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
-  <body class="access-gate">
+  <body class="access-gate gift-page">
     <audio id="background-music" src="/BACKGROUN-music/Wham!%20-%20Last%20Christmas%20(Lyrics).mp3" preload="auto" loop></audio>
-    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true">Музыка: вкл</button>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" hidden>Музыка: вкл</button>
     <div id="ambient-effects" class="ambient-effects" aria-hidden="true"></div>
     <main class="shell">
       <header class="topbar">
@@ -24,16 +24,30 @@
         </div>
       </header>
 
-      <section id="access-view" class="login-panel access-panel">
-        <div class="login-copy">
-          <p class="eyebrow">ДОСТУП ДЛЯ УЧАСТНИКОВ</p>
-          <h1>Войдите<br><em>в группу.</em></h1>
-          <p class="intro">Введите пароль, который получил каждый участник Today's Group.</p>
-          <form id="access-form" class="stack">
-            <label>Пароль доступа<input name="password" type="password" autocomplete="current-password" required placeholder="Введите пароль"></label>
-            <button class="primary-button" type="submit">Открыть сайт <span aria-hidden="true">→</span></button>
-          </form>
-        </div>
+      <section id="access-view" class="gift-stage" aria-label="Новогодний подарок">
+        <div class="gift-halo" aria-hidden="true"></div>
+        <button id="gift-box" class="gift-box" type="button" aria-label="Открыть подарок" aria-expanded="false">
+          <span class="gift-lid" aria-hidden="true">
+            <span class="lid-top"></span>
+            <span class="lid-ribbon"></span>
+            <span class="bow bow-left"></span>
+            <span class="bow bow-right"></span>
+            <span class="bow-knot"></span>
+          </span>
+          <span class="gift-body" aria-hidden="true">
+            <span class="body-ribbon"></span>
+            <span class="body-shine"></span>
+          </span>
+          <span class="letter" aria-hidden="true">
+            <span class="letter-seal">2027</span>
+            <span class="letter-paper">
+              <strong>Отменён</strong>
+              <span>party 2027</span>
+              <small>для Today's Group</small>
+            </span>
+          </span>
+        </button>
+        <p class="gift-hint"><span>Нажмите на подарок</span></p>
       </section>
 
       <section id="login-view" class="login-panel" hidden>

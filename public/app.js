@@ -202,12 +202,27 @@ function showApp(member) {
 }
 
 function showMemberLogin() {
-  document.body.classList.remove("access-gate");
-  accessView.hidden = true;
-  loginView.hidden = false;
+  // The public landing page always stays on the gift screen.
 }
 
-document.querySelector("#access-form").addEventListener("submit", async (event) => {
+function initGift() {
+  const box = document.querySelector("#gift-box");
+  const stage = document.querySelector(".gift-stage");
+  if (!box || !stage) return;
+
+  box.addEventListener("click", () => {
+    if (box.classList.contains("open")) return;
+    box.classList.add("open");
+    stage.classList.add("opened");
+    box.setAttribute("aria-expanded", "true");
+    box.setAttribute("aria-label", "Подарок открыт");
+  });
+}
+
+initGift();
+
+const accessForm = document.querySelector("#access-form");
+accessForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const body = formValues(form);
@@ -335,19 +350,6 @@ document.querySelector("#bunker-form").elements.type.addEventListener("change", 
   textInput.required = needsText;
   textInput.maxLength = event.target.value === "catastrophe" ? 2000 : 500;
 });
-
-api("/api/access/me")
-  .then(showMemberLogin)
-  .catch(() => {});
-
-api("/api/me")
-  .then(showApp)
-  .catch((error) => {
-    if (
-      error.message !== "Сначала войдите в группу."
-      && error.message !== "Требуется пароль доступа."
-    ) showStatus(error.message, true);
-  });
 
 switchTab(activeTab, false);
 
